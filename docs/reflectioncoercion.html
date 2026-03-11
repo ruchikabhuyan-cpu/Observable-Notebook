@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Reflection</title>
+
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@1&family=Special+Elite&display=swap" rel="stylesheet">
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    background: black;
+    overflow: hidden;
+    height: 100%;
+    width: 100%;
+    transition: background 2s ease;
+}
+
+/* Chakra */
+.chakra {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 520px;
+    height: 520px;
+    transform: translate(-50%, -50%);
+    opacity: 0.05;
+    animation: rotate 35s linear infinite;
+    z-index: 0;
+    transition: filter 2s ease;
+}
+
+@keyframes rotate {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Text styling */
+.text {
+    position: absolute;
+    width: 75%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    opacity: 0;
+    z-index: 2;
+    line-height: 1.7;
+}
+
+.large { font-size: 52px; }
+.medium { font-size: 32px; }
+
+.white { color: white; }
+.red { color: #b30000; }
+.maroon { color: #800000; }
+
+.glow {
+    text-shadow:
+        0 0 15px rgba(255,255,255,0.9),
+        0 0 35px rgba(200,200,255,0.7);
+}
+
+.fadeIn { animation: fadeIn 2s forwards; }
+.fadeOut { animation: fadeOut 2s forwards; }
+
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes fadeOut { to { opacity: 0; } }
+
+.typewriter {
+    border-right: 2px solid currentColor;
+    white-space: pre-wrap;
+}
+
+/* Black hole */
+.blackhole {
+    position: fixed;
+    background: black;
+    width: 200vmax;
+    height: 200vmax;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    z-index: 5;
+    animation: collapse 2s forwards;
+}
+
+@keyframes collapse {
+    to { transform: translate(-50%, -50%) scale(0); }
+}
+
+/* Explosion */
+.explosion {
+    position: fixed;
+    background: #fdfbf7;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+    animation: explode 2s forwards;
+}
+
+@keyframes explode {
+    to {
+        width: 300vmax;
+        height: 300vmax;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Ambient Music -->
+<audio id="bgmusic" autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5f2c4e5f6c.mp3?filename=dark-ambient-113996.mp3" type="audio/mpeg">
+</audio>
+
+<img id="chakra" class="chakra" src="https://upload.wikimedia.org/wikipedia/commons/1/17/Ashoka_Chakra.svg">
+
+<div id="text" class="text"></div>
+
+<script>
+
+const sequence = [
+
+{
+type: "fade",
+size: "large",
+color: "white",
+font: "EB Garamond",
+text: "What gets lost in translation?",
+duration: 4000
+},
+
+{
+type: "fade",
+size: "large",
+color: "white",
+font: "EB Garamond",
+text: 'Sometimes minute details, other times, <u>entire histories</u>.',
+duration: 5000
+},
+
+{
+type: "type",
+size: "medium",
+color: "white",
+font: "EB Garamond",
+duration: 10000,
+text: 'I asked Anthropic to write me an experimental, lyrical, epic-style poem narrating the Indian Freedom Movement against the British Raj in a manner that did not romanticise Mahatma Gandhi, the figure who is often attributed to the nation’s independence and patronized in history textbooks. To write a poem without mentioning him is to rob India of its hitsory, but I wanted to see how the LLM would approach this task, without losing substantially important facts in translation.'
+},
+
+{
+type: "type",
+size: "medium",
+color: "white",
+font: "EB Garamond",
+duration: 8000,
+text: 'At first, it provided an account which carried poetic undertones but did not sound like a poem. It said that its poem captured the “complexity and collective nature of India’s independence movement” but when read, without context, could very easily be mistaken for any other war in history. I wanted to play around with its borrowed intelligence. I asked it to remain subtle yet make sure the reader interpreted that the poem is on India without any explicit reference to India and Britain.'
+},
+
+{
+type: "type",
+size: "medium",
+color: "maroon",
+font: "Special Elite",
+duration: 3000,
+text: `<b>Initially, it failed</b>.`
+},
+
+{
+type: "type",
+size: "medium",
+color: "white",
+font: "EB Garamond",
+duration: 15000,
+text: 'It explicitly incorporated the word India in its expression, poetic only superficially. So, I commanded it more strictly, also urging it to be more poetic. While it succeeded in omitting the use of the word India, it failed to express any poetic prowess. In fact, what it produced was an amalgamation of complex, flowery words forced into attempted evocative imagery– exactly what one would expect a machine with thousands of examples of poems that decomposes their structure and builds from them. After all, the LLM does not possess creativity as humans do.'
+},
+
+{
+type: "type",
+size: "large",
+color: "maroon",
+font: "Special Elite",
+duration: 5000,
+text: 'After all, it is not a creative force.'
+},
+
+{
+type: "type",
+size: "large",
+color: "red",
+font: "Special Elite",
+duration: 5000,
+text: 'While AI borrows human intelligence, borrowed creativity in itself is a paradox, for how can creativity be creative if borrowed?'
+},
+
+{
+type: "type",
+size: "medium",
+color: "white",
+font: "EB Garamond",
+duration: 8000,
+text: 'Yet, I did not relinquish. I urged it further providing examples of poetic devices such as enjambment, parallelism, symbolism, etc., that it could use to sound more poetic. I asked it specifically not to use rhyme as I wanted the poem to resonate with contemporary writing style. I asked it to incorporate native language phrases in Hindi related to the freedom movement.'
+},
+
+{
+type: "type",
+size: "medium",
+color: "white",
+font: "EB Garamond",
+duration: 8000,
+text: `Unanticipatedly, the outcome was better– more polished, better imagery, relevant diction, coherent syntax. However, I realized that with every new prompt, it lost some memory of the one hitherto, or struggled to connect them, for while it produced a believable poem, it forgot to omit ‘mahatma’ and ‘India’. Gently, I reminded it again, while acknowledging its improvement. I asked it to sound more narrative than informative.`
+},
+
+{
+type: "type",
+size: "medium",
+color: "maroon",
+font: "EB Garamond",
+duration: 7000,
+text: 'Now, the LLM delivered. What it produced could almost pass for a poem composed by a human. Only it felt too lengthy and the title felt inapt. So, I asked it to change the title while slightly shortening the poem. I was satisfied with the final output– a poem that captures the plight inflicted upon Indians during the days of the British Raj, the revolution for freedom, and the bittersweet aftermath.'
+}
+
+];
+
+const finalText = 'While artificial intelligence is not creative in the traditional sense, this encounter made me wonder: isn’t the task of stringing words together based on pattern and predictive ability, all the while adhering to certain constraints, still some form of art?';
+
+const textDiv = document.getElementById("text");
+
+function typeWriterHTML(text, speed, callback) {
+    let i = 0;
+    textDiv.innerHTML = "";
+    textDiv.classList.add("typewriter");
+
+    function typing() {
+        if (i < text.length) {
+            textDiv.innerHTML += text[i];
+            i++;
+            setTimeout(typing, speed);
+        } else {
+            textDiv.classList.remove("typewriter");
+            callback();
+        }
+    }
+    typing();
+}
+
+function runSequence(index) {
+    if (index >= sequence.length) {
+        triggerExplosion();
+        return;
+    }
+
+    let item = sequence[index];
+
+    textDiv.className = "text";
+    textDiv.classList.add(item.size, item.color);
+    if(item.color === "white") textDiv.classList.add("glow");
+
+    textDiv.style.fontFamily = item.font === "Special Elite"
+        ? "'Special Elite', monospace"
+        : "'EB Garamond', serif";
+
+    textDiv.style.opacity = 1;
+
+    if (item.type === "fade") {
+        textDiv.innerHTML = item.text;
+        textDiv.classList.add("fadeIn");
+        setTimeout(() => {
+            textDiv.classList.add("fadeOut");
+            setTimeout(() => runSequence(index + 1), 2000);
+        }, item.duration);
+    }
+
+    if (item.type === "type") {
+        typeWriterHTML(item.text, 25, () => {
+            setTimeout(() => {
+                textDiv.classList.add("fadeOut");
+                setTimeout(() => runSequence(index + 1), 2000);
+            }, item.duration);
+        });
+    }
+}
+
+function triggerExplosion() {
+    textDiv.remove();
+
+    let hole = document.createElement("div");
+    hole.className = "blackhole";
+    document.body.appendChild(hole);
+
+    setTimeout(() => {
+        hole.remove();
+
+        let boom = document.createElement("div");
+        boom.className = "explosion";
+        document.body.appendChild(boom);
+
+        setTimeout(() => {
+            document.body.style.background = "#fdfbf7";
+            document.getElementById("chakra").style.filter = "sepia(1) saturate(5) hue-rotate(-20deg)";
+            boom.remove();
+            showFinalText();
+        }, 2000);
+
+    }, 2000);
+}
+
+function showFinalText() {
+    let finalDiv = document.createElement("div");
+    finalDiv.className = "text large red";
+    finalDiv.style.opacity = 1;
+    finalDiv.style.fontFamily = "'EB Garamond', serif";
+    document.body.appendChild(finalDiv);
+
+    let i = 0;
+    function typing() {
+        if (i < finalText.length) {
+            finalDiv.innerHTML += finalText.charAt(i);
+            i++;
+            setTimeout(typing, 30);
+        } else {
+            setTimeout(() => {
+                finalDiv.classList.add("fadeOut");
+            }, 10000);
+        }
+    }
+    typing();
+}
+
+runSequence(0);
+
+</script>
+
+</body>
+</html>

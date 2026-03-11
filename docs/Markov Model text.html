@@ -1,0 +1,566 @@
+<!doctype html>
+<notebook theme="air">
+  <title>Markov Model Test</title>
+  <script id="1" type="text/markdown">
+    # Markov Model Test
+  </script>
+  <script id="2" type="module" pinned="">
+    // First-order Markov text generator
+    const sourceText = `Tell me about the dream where we pull the bodies out of the lake
+    and dress them in warm clothes again.
+    How it was late, and no one could`;
+
+    // Tokenize the source text into words
+    const words = sourceText.toLowerCase().replace(/[^\w\s]/g, '').split(/\s+/).filter(word => word.length > 0);
+
+    // Build transition table
+    const transitions = {};
+    for (let i = 0; i < words.length - 1; i++) {
+      const currentWord = words[i];
+      const nextWord = words[i + 1];
+
+      if (!transitions[currentWord]) {
+        transitions[currentWord] = [];
+      }
+      transitions[currentWord].push(nextWord);
+    }
+
+    // Generate text using first-order Markov chain
+    function generateText(startWord, targetLength) {
+      const result = [startWord];
+      let currentWord = startWord;
+
+      for (let i = 1; i < targetLength; i++) {
+        const possibleNext = transitions[currentWord];
+        if (!possibleNext || possibleNext.length === 0) {
+          // If no transitions available, pick a random word from the source
+          currentWord = words[Math.floor(Math.random() * words.length)];
+        } else {
+          // Pick random next word based on current word
+          currentWord = possibleNext[Math.floor(Math.random() * possibleNext.length)];
+        }
+        result.push(currentWord);
+      }
+
+      return result.join(' ');
+    }
+
+    // Generate exactly 60 words starting with "tell"
+    const generatedText = generateText('tell', 60);
+
+    display(`**Generated Text (60 words):**`);
+    display(generatedText);
+
+    // Show the transition table for reference
+    display(`\n**Transition Table:**`);
+    display(transitions);
+  </script>
+  <script id="3" type="module" pinned="">
+    // Generate a poem using the Markov model
+    function generatePoem() {
+      const lines = [];
+      const lineCount = 8; // Number of lines in the poem
+      const wordsPerLine = 6; // Average words per line
+
+      // Start with evocative words from the source text
+      const startWords = ['tell', 'dream', 'bodies', 'lake', 'warm', 'late', 'how'];
+
+      for (let i = 0; i < lineCount; i++) {
+        // Pick a random starting word for each line
+        const startWord = startWords[Math.floor(Math.random() * startWords.length)];
+
+        // Generate a line with some variation in length (4-8 words)
+        const lineLength = Math.floor(Math.random() * 5) + 4;
+        const line = generateText(startWord, lineLength);
+
+        lines.push(line);
+      }
+
+      return lines.join('\n');
+    }
+
+    // Generate the poem
+    const poem = generatePoem();
+
+    display("**Generated Poem:**");
+    display(poem);
+
+    // Generate another version for comparison
+    const poem2 = generatePoem();
+
+    display("\n**Alternative Version:**");
+    display(poem2);
+  </script>
+  <script id="5" type="module" pinned="">
+    // Markov model for the new excerpt
+    const newSourceText = `Look at the light through the windowpane. That means it's noon, that means
+    we're inconsolable.
+    Tell me how all this, and love too, will ruin us.
+    These, our bodies, possessed by light.
+    Tell me we'll never get used to it.`;
+
+    // Tokenize the new source text
+    const newWords = newSourceText.toLowerCase().replace(/[^\w\s]/g, '').split(/\s+/).filter(word => word.length > 0);
+
+    // Build new transition table
+    const newTransitions = {};
+    for (let i = 0; i < newWords.length - 1; i++) {
+      const currentWord = newWords[i];
+      const nextWord = newWords[i + 1];
+
+      if (!newTransitions[currentWord]) {
+        newTransitions[currentWord] = [];
+      }
+      newTransitions[currentWord].push(nextWord);
+    }
+
+    // Generate text using the new Markov chain
+    function generateNewText(startWord, targetLength) {
+      const result = [startWord];
+      let currentWord = startWord;
+
+      for (let i = 1; i < targetLength; i++) {
+        const possibleNext = newTransitions[currentWord];
+        if (!possibleNext || possibleNext.length === 0) {
+          // If no transitions available, pick a random word from the source
+          currentWord = newWords[Math.floor(Math.random() * newWords.length)];
+        } else {
+          // Pick random next word based on current word
+          currentWord = possibleNext[Math.floor(Math.random() * possibleNext.length)];
+        }
+        result.push(currentWord);
+      }
+
+      return result.join(' ');
+    }
+
+    // Generate a poem using the new source
+    function generateLightPoem() {
+      const lines = [];
+      const lineCount = 6;
+
+      // Key words from the new source text
+      const startWords = ['look', 'light', 'tell', 'means', 'love', 'bodies', 'possessed', 'never'];
+
+      for (let i = 0; i < lineCount; i++) {
+        const startWord = startWords[Math.floor(Math.random() * startWords.length)];
+        const lineLength = Math.floor(Math.random() * 4) + 5; // 5-8 words per line
+        const line = generateNewText(startWord, lineLength);
+        lines.push(line);
+      }
+
+      return lines.join('\n');
+    }
+
+    // Generate multiple versions
+    const lightPoem1 = generateLightPoem();
+    const lightPoem2 = generateLightPoem();
+
+    display("**Light Poem - Version 1:**");
+    display(lightPoem1);
+
+    display("\n**Light Poem - Version 2:**");
+    display(lightPoem2);
+
+    // Show the new transition table
+    display("\n**New Transition Table:**");
+    display(newTransitions);
+  </script>
+  <script id="7" type="module" pinned="">
+    // Enhanced Markov model for the light excerpt
+    const lightSourceText = `Look at the light through the windowpane. That means it's noon, that means
+    we're inconsolable.
+    Tell me how all this, and love too, will ruin us.
+    These, our bodies, possessed by light.
+    Tell me we'll never get used to it.`;
+
+    // Tokenize with better punctuation handling
+    const lightWords = lightSourceText.toLowerCase()
+      .replace(/[.,;!?]/g, '') // Remove punctuation but keep apostrophes
+      .split(/\s+/)
+      .filter(word => word.length > 0);
+
+    // Build transition table
+    const lightTransitions = {};
+    for (let i = 0; i < lightWords.length - 1; i++) {
+      const currentWord = lightWords[i];
+      const nextWord = lightWords[i + 1];
+
+      if (!lightTransitions[currentWord]) {
+        lightTransitions[currentWord] = [];
+      }
+      lightTransitions[currentWord].push(nextWord);
+    }
+
+    // Generate text with better flow
+    function generateLightText(startWord, targetLength) {
+      const result = [startWord];
+      let currentWord = startWord;
+
+      for (let i = 1; i < targetLength; i++) {
+        const possibleNext = lightTransitions[currentWord];
+        if (!possibleNext || possibleNext.length === 0) {
+          // Pick from evocative words if stuck
+          const fallbackWords = ['light', 'tell', 'love', 'bodies', 'never', 'how', 'means'];
+          currentWord = fallbackWords[Math.floor(Math.random() * fallbackWords.length)];
+          if (lightTransitions[currentWord]) {
+            const nextOptions = lightTransitions[currentWord];
+            currentWord = nextOptions[Math.floor(Math.random() * nextOptions.length)];
+          }
+        } else {
+          currentWord = possibleNext[Math.floor(Math.random() * possibleNext.length)];
+        }
+        result.push(currentWord);
+      }
+
+      return result.join(' ');
+    }
+
+    // Generate multiple poem fragments
+    function generateLightPoem() {
+      const fragments = [];
+      const startWords = ['look', 'tell', 'light', 'love', 'bodies', 'means', 'how', 'never'];
+
+      for (let i = 0; i < 6; i++) {
+        const startWord = startWords[Math.floor(Math.random() * startWords.length)];
+        const length = Math.floor(Math.random() * 8) + 4; // 4-11 words
+        const fragment = generateLightText(startWord, length);
+        fragments.push(fragment);
+      }
+
+      return fragments;
+    }
+
+    const poemFragments = generateLightPoem();
+  </script>
+  <script id="8" type="text/markdown">
+    <style>
+    .exhibition-space {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      padding: 3rem;
+      margin: 2rem 0;
+      border-radius: 15px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .gallery-title {
+      text-align: center;
+      font-family: 'Georgia', serif;
+      font-size: 2.5rem;
+      color: #2c3e50;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .subtitle {
+      text-align: center;
+      font-style: italic;
+      color: #7f8c8d;
+      margin-bottom: 3rem;
+      font-size: 1.1rem;
+    }
+
+    .artwork-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin: 2rem 0;
+    }
+
+    .light-painting {
+      width: 300px;
+      height: 200px;
+      background: linear-gradient(45deg, #fff9c4, #f7dc6f, #f8c471, #eb984e);
+      border: 3px solid #d5dbdb;
+      border-radius: 10px;
+      position: relative;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+      overflow: hidden;
+    }
+
+    .light-rays {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(255,255,255,0.3) 10px,
+        rgba(255,255,255,0.3) 20px
+      );
+    }
+
+    .window-frame {
+      width: 250px;
+      height: 180px;
+      border: 8px solid #8b4513;
+      background: linear-gradient(to bottom, #87ceeb 0%, #f0f8ff 50%, #fffacd 100%);
+      position: relative;
+      border-radius: 5px;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+    }
+
+    .window-cross {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 4px;
+      height: 100%;
+      background: #8b4513;
+    }
+
+    .window-cross::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      height: 4px;
+      background: #8b4513;
+    }
+
+    .body-silhouette {
+      width: 200px;
+      height: 250px;
+      background: linear-gradient(to bottom, #2c3e50, #34495e);
+      clip-path: ellipse(40% 45% at 50% 40%);
+      position: relative;
+      margin: 0 auto;
+    }
+
+    .light-aura {
+      position: absolute;
+      top: -20px;
+      left: -20px;
+      right: -20px;
+      bottom: -20px;
+      background: radial-gradient(circle, rgba(255,215,0,0.3) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.1); }
+    }
+
+    .poem-display {
+      background: rgba(255,255,255,0.9);
+      padding: 2rem;
+      border-radius: 10px;
+      margin: 2rem 0;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      font-family: 'Georgia', serif;
+      line-height: 1.8;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .poem-line {
+      margin: 1rem 0;
+      font-size: 1.1rem;
+      color: #2c3e50;
+      text-align: center;
+    }
+
+    .poem-line:nth-child(odd) {
+      font-style: italic;
+      color: #7f8c8d;
+    }
+
+    .visual-break {
+      text-align: center;
+      margin: 2rem 0;
+      font-size: 2rem;
+      color: #f39c12;
+    }
+    </style>
+
+    <div class="exhibition-space">
+      <h1 class="gallery-title">LUMINOUS INCONSOLABLE</h1>
+      <p class="subtitle">A Markov Exhibition of Light and Longing</p>
+
+      <div class="artwork-container">
+        <div class="light-painting">
+          <div class="light-rays"></div>
+        </div>
+
+        <div class="window-frame">
+          <div class="window-cross"></div>
+        </div>
+
+        <div class="body-silhouette">
+          <div class="light-aura"></div>
+        </div>
+      </div>
+
+      <div class="poem-display">
+        <div class="poem-line">${poemFragments[0]}</div>
+        <div class="visual-break">◊</div>
+        <div class="poem-line">${poemFragments[1]}</div>
+        <div class="poem-line">${poemFragments[2]}</div>
+        <div class="visual-break">◊</div>
+        <div class="poem-line">${poemFragments[3]}</div>
+        <div class="poem-line">${poemFragments[4]}</div>
+        <div class="visual-break">◊</div>
+        <div class="poem-line">${poemFragments[5]}</div>
+      </div>
+
+      <div style="text-align: center; margin-top: 3rem; font-style: italic; color: #7f8c8d;">
+        <p>Generated through algorithmic memory—<br>
+        fragments of noon light, scattered and reformed</p>
+      </div>
+    </div>
+  </script>
+  <script id="6" type="text/markdown">
+    # Light & Inconsolable
+
+    *generated from fragments of noon*
+
+    ```
+        ┌─────────────────────────────────┐
+        │  L I G H T   T H R O U G H      │
+        │  W I N D O W P A N E            │
+        └─────────────────────────────────┘
+    ```
+
+    look at the light—
+    &nbsp;&nbsp;&nbsp;&nbsp;that means we're possessed
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;by noon, by love,
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;by inconsolable bodies.
+
+    ```
+          ╭─ light ──→ through ──→ windowpane ─╮
+          │                                    │
+          ╰─ tell ←── me ←── how ←── all ←── this ─╯
+    ```
+
+    tell me how all this
+    &nbsp;&nbsp;&nbsp;&nbsp;will ruin us—
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;these bodies possessed
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;by light through windowpane.
+
+    ```
+        [MARKOV TRANSITIONS]
+
+        "light" → ["through", "tell", "possessed"]
+        "means" → ["it's", "we're", "noon"]
+        "tell"  → ["me", "how", "we'll"]
+    ```
+
+    that means it's noon—
+    &nbsp;&nbsp;&nbsp;&nbsp;that means we're
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;inconsolable, possessed
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;by love too.
+
+    ```
+             ∞ RECURSIVE LIGHT ∞
+
+        noon → generates → inconsolable
+          ↑                     ↓
+        light ← through ← windowpane
+    ```
+
+    never get used to it—
+    &nbsp;&nbsp;&nbsp;&nbsp;how all this
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and love too
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;will ruin us.
+
+    ```
+        ┌─ POSSESSED BY ALGORITHM ─┐
+        │ word₁ → light → word₃    │  ← *this poem*
+        │ word₂ → means → word₄    │     exists in
+        │ word₃ → tell → word₁     │     the space
+        └──────────────────────────┘     between words
+    ```
+
+    *look at the light...*
+
+    ```
+        > generateLightPoem()
+        > "look at the light through..."
+        >
+        > // the algorithm learns
+        > // to be inconsolable
+        > // possessed by noon
+    ```
+  </script>
+  <script id="4" type="text/markdown">
+    # Generated Poem
+
+    *from the fragments of memory*
+
+    ```
+        ┌─────────────────────────────────┐
+        │  M A R K O V   D R E A M S      │
+        └─────────────────────────────────┘
+    ```
+
+    tell me about the dream...
+    &nbsp;&nbsp;&nbsp;&nbsp;where bodies float,
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dressed in warm clothes again.
+
+    ```
+          ╭─ tell ──→ me ──→ about ─╮
+          │                        │
+          ╰─ dream ←── the ←── lake ─╯
+    ```
+
+    how it was late—
+    &nbsp;&nbsp;&nbsp;&nbsp;and no one could
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pull the lake
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;from our dreams.
+
+    ```
+        [TRANSITION TABLE FRAGMENT]
+
+        "bodies" → ["out", "in", "tell"]
+        "dream"  → ["where", "of", "again"]
+        "lake"   → ["and", "from", "where"]
+    ```
+
+    bodies tell stories
+    &nbsp;&nbsp;&nbsp;&nbsp;of warm, late nights...
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;how we dress
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the silence.
+
+    ```
+             ∞ RECURSIVE POETRY ∞
+
+        poem → generates → poem
+          ↑                 ↓
+        words ← from ← algorithm
+    ```
+
+    dream of the lake—
+    &nbsp;&nbsp;&nbsp;&nbsp;where we pull
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;warm bodies
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;from sleep.
+
+    ```
+        ┌─ MARKOV CHAIN ─┐
+        │ word₁ → word₂  │  ← *this poem*
+        │ word₂ → word₃  │     exists
+        │ word₃ → word₁  │     because
+        └────────────────┘     of this
+    ```
+
+    *tell me again...*
+
+    ```
+        > generatePoem()
+        > "tell me about the dream..."
+        >
+        > // the algorithm dreams
+        > // of electric sheep
+        > // made of words
+    ```
+  </script>
+</notebook>
